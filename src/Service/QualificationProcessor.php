@@ -6,38 +6,109 @@ use DateTimeImmutable;
 use App\DTO\Model\Apps\Widgets\LeaderDTO;
 use App\DTO\Model\Apps\Widgets\QualificationDTO;
 use App\Entity\Aggregated\AggregatedLeaderOverviewQualification;
+use App\Entity\Midata\GroupType;
 use App\Entity\Midata\QualificationType;
 use App\Repository\Midata\QualificationTypeRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 class QualificationProcessor
 {
-    private const RELEVANT_QUALIFICATION_IDS = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 14, 22, 23, 24, 25, 26, 27];
-    private const GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS = [
-        'Group::Biber' => 2,
-        'Group::Pio' => 3,
-        'Group::Pta' => 4,
-        'Group::AbteilungsRover' => 5,
-        'Group::Abteilung' => 1
+    private const RELEVANT_QUALIFICATION_IDS = [
+        // Entry courses
+        QualificationType::JS_LEITER,
+        QualificationType::JS_LEITER_JUGENDSPORT,
+        QualificationType::JS_LEITER_KINDERSPORT,
+        QualificationType::ABSOLVENT_UEBERPRUEFUNG_MINDESTKENNTNISSE,
+        QualificationType::ABSOLVENT_FUTURAKURS,
+        QualificationType::ABSOLVENT_PIOKURS,
+        QualificationType::ABSOLVENT_LEITPFADIKURS,
+
+        // Advanced courses
+        QualificationType::ABSOLVENT_GILWELLKURS,
+        QualificationType::ABSOLVENT_PANORAMAKURS,
+
+        // Other qualifications
+        QualificationType::JS_LAGERLEITER,
+        QualificationType::JS_LEITER_BERG,
+        QualificationType::JS_LEITER_WASSER,
+        QualificationType::JS_LEITER_WINTER,
+
+        // Group specific qualifications
+        QualificationType::ABSOLVENT_AL,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER,
+        QualificationType::ABSOLVENT_VERTIEFUNG_BIBER,
+        QualificationType::ABSOLVENT_VERTIEFUNG_WOLF,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PFADI,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PIO,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PTA,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PTA,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_ROVER,
+        QualificationType::ABSOLVENT_VERTIEFUNG_ROVER,
     ];
+
+    private const GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS = [
+        GroupType::BIBER => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER,
+        GroupType::PIO => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO,
+        GroupType::PTA => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PTA,
+        GroupType::ABTEILUNGS_ROVER => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_ROVER,
+        GroupType::DEPARTMENT => QualificationType::ABSOLVENT_AL,
+    ];
+
+    /**
+     * J+S leader recognitions (S, JS, KS)
+     */
+    private const COLOR_JS_LEADER = '#9fea95';
+    /**
+     * J+S camp leader recognition (A)
+     */
+    private const COLOR_JS_CAMP_LEADER = '#88f3b2';
+    /**
+     * J+S additions for the safety areas mountain, water and winter (Be, Wa, Wi)
+     */
+    private const COLOR_JS_SAFETY_ADDITION = '#52a8a1';
+    /**
+     * Courses and checks before the J+S leader recognition (MiK, F, P, L)
+     */
+    private const COLOR_ENTRY_COURSE = '#C9F381';
+    /**
+     * PBS courses for leaders (AL, Ek*, V*, Gi, Pa)
+     */
+    private const COLOR_PBS_COURSE = '#65D1B5';
+    private const COLOR_EXPIRED = '#d3d3d3';
+
     private const QUALIFICATION_TYPE_COLORS = [
-        1 => '#65D1B5',
-        2 => '#65D1B5',
-        3 => '#65D1B5',
-        4 => '#65D1B5',
-        5 => '#65D1B5',
-        7 => '#C9F381',
-        8 => '#65D1B5',
-        9 => '#C9F381',
-        11 => '#C9F381',
-        10 => '#65D1B5',
-        14 => '#C9F381',
-        22 => '#88f3b2',
-        23 => '#9fea95',
-        24 => '#9fea95',
-        25 => '#52a8a1',
-        26 => '#52a8a1',
-        27 => '#52a8a1',
+        // Entry courses
+        QualificationType::JS_LEITER => self::COLOR_JS_LEADER,
+        QualificationType::JS_LEITER_JUGENDSPORT => self::COLOR_JS_LEADER,
+        QualificationType::JS_LEITER_KINDERSPORT => self::COLOR_JS_LEADER,
+        QualificationType::ABSOLVENT_UEBERPRUEFUNG_MINDESTKENNTNISSE => self::COLOR_ENTRY_COURSE,
+        QualificationType::ABSOLVENT_FUTURAKURS => self::COLOR_ENTRY_COURSE,
+        QualificationType::ABSOLVENT_PIOKURS => self::COLOR_ENTRY_COURSE,
+        QualificationType::ABSOLVENT_LEITPFADIKURS => self::COLOR_ENTRY_COURSE,
+
+        // Advanced courses
+        QualificationType::ABSOLVENT_GILWELLKURS => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_PANORAMAKURS => self::COLOR_PBS_COURSE,
+
+        // Other qualifications
+        QualificationType::JS_LAGERLEITER => self::COLOR_JS_CAMP_LEADER,
+        QualificationType::JS_LEITER_BERG => self::COLOR_JS_SAFETY_ADDITION,
+        QualificationType::JS_LEITER_WASSER => self::COLOR_JS_SAFETY_ADDITION,
+        QualificationType::JS_LEITER_WINTER => self::COLOR_JS_SAFETY_ADDITION,
+
+        // Group specific qualifications
+        QualificationType::ABSOLVENT_AL => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PTA => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_ROVER => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_BIBER => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_WOLF => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PFADI => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PIO => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_PTA => self::COLOR_PBS_COURSE,
+        QualificationType::ABSOLVENT_VERTIEFUNG_ROVER => self::COLOR_PBS_COURSE,
     ];
 
     private string $currentLocale;
@@ -93,7 +164,7 @@ class QualificationProcessor
                 $this->qualificationTypeRepository->findTranslation($this->currentLocale, $id)[0]
             );
             $qualificationDTO->setColor(
-                $qualification->getState() === 'expired' ? '#d3d3d3' : self::QUALIFICATION_TYPE_COLORS[$id]
+                $qualification->getState() === 'expired' ? self::COLOR_EXPIRED : self::QUALIFICATION_TYPE_COLORS[$id]
             );
             if (isset(QualificationType::$qualificationTypesShortcuts[$id])) {
                 $qualificationDTO->setShortName(QualificationType::$qualificationTypesShortcuts[$id]);
@@ -106,36 +177,79 @@ class QualificationProcessor
     private function processEntryCourses(array $leaderOverviewQualifications): array
     {
         $result = [];
-        $addedJs = $this->addQualificationConditionally(23, $result, $leaderOverviewQualifications);
-        $addedKs = $this->addQualificationConditionally(24, $result, $leaderOverviewQualifications);
+        $addedJs = $this->addQualificationConditionally(
+            QualificationType::JS_LEITER_JUGENDSPORT,
+            $result,
+            $leaderOverviewQualifications
+        );
+        $addedKs = $this->addQualificationConditionally(
+            QualificationType::JS_LEITER_KINDERSPORT,
+            $result,
+            $leaderOverviewQualifications
+        );
         if ($addedJs || $addedKs) {
             return $result;
         }
-        $this->addQualificationConditionally(14, $result, $leaderOverviewQualifications);
-        if ($this->addQualificationConditionally(7, $result, $leaderOverviewQualifications)) {
+        $this->addQualificationConditionally(
+            QualificationType::ABSOLVENT_UEBERPRUEFUNG_MINDESTKENNTNISSE,
+            $result,
+            $leaderOverviewQualifications
+        );
+        if (
+            $this->addQualificationConditionally(
+                QualificationType::ABSOLVENT_FUTURAKURS,
+                $result,
+                $leaderOverviewQualifications
+            )
+        ) {
             return $result;
         }
-        if ($this->addQualificationConditionally(11, $result, $leaderOverviewQualifications)) {
+        if (
+            $this->addQualificationConditionally(
+                QualificationType::ABSOLVENT_PIOKURS,
+                $result,
+                $leaderOverviewQualifications
+            )
+        ) {
             return $result;
         }
-        $this->addQualificationConditionally(9, $result, $leaderOverviewQualifications);
+        $this->addQualificationConditionally(
+            QualificationType::ABSOLVENT_LEITPFADIKURS,
+            $result,
+            $leaderOverviewQualifications
+        );
         return $result;
     }
 
     private function processAdvancedCourses(array $leaderOverviewQualifications): array
     {
         $result = [];
-        if ($this->addQualificationConditionally(8, $result, $leaderOverviewQualifications)) {
+        if (
+            $this->addQualificationConditionally(
+                QualificationType::ABSOLVENT_GILWELLKURS,
+                $result,
+                $leaderOverviewQualifications
+            )
+        ) {
             return $result;
         }
-        $this->addQualificationConditionally(10, $result, $leaderOverviewQualifications);
+        $this->addQualificationConditionally(
+            QualificationType::ABSOLVENT_PANORAMAKURS,
+            $result,
+            $leaderOverviewQualifications
+        );
         return $result;
     }
 
     private function processOtherQualifications(array $leaderOverviewQualifications): array
     {
         $result = [];
-        $otherIds = [22, 25, 26, 27];
+        $otherIds = [
+            QualificationType::JS_LAGERLEITER,
+            QualificationType::JS_LEITER_BERG,
+            QualificationType::JS_LEITER_WASSER,
+            QualificationType::JS_LEITER_WINTER,
+        ];
         foreach ($otherIds as $id) {
             $this->addQualificationConditionally($id, $result, $leaderOverviewQualifications);
         }
