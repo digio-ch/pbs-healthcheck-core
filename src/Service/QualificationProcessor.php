@@ -47,12 +47,36 @@ class QualificationProcessor
         QualificationType::ABSOLVENT_VERTIEFUNG_ROVER,
     ];
 
+    /**
+     * Qualifications shown per group type, ordered by priority. Only the first one the leader has is shown,
+     * e.g. the Vertiefung instead of the Einführungskurs if the leader has both.
+     */
     private const GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS = [
-        GroupType::BIBER => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER,
-        GroupType::PIO => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO,
-        GroupType::PTA => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PTA,
-        GroupType::ABTEILUNGS_ROVER => QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_ROVER,
-        GroupType::DEPARTMENT => QualificationType::ABSOLVENT_AL,
+        GroupType::DEPARTMENT => [
+            QualificationType::ABSOLVENT_AL,
+        ],
+        GroupType::BIBER => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_BIBER,
+            QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER,
+        ],
+        GroupType::WOELFE => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_WOLF,
+        ],
+        GroupType::PFADI => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_PFADI,
+        ],
+        GroupType::PIO => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_PIO,
+            QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO,
+        ],
+        GroupType::PTA => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_PTA,
+            QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PTA,
+        ],
+        GroupType::ABTEILUNGS_ROVER => [
+            QualificationType::ABSOLVENT_VERTIEFUNG_ROVER,
+            QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_ROVER,
+        ],
     ];
 
     /**
@@ -135,7 +159,7 @@ class QualificationProcessor
             $this->processAdvancedCourses($uniqueQualifications),
             $this->processOtherQualifications($uniqueQualifications)
         );
-        $this->processGroupSpecificQualifications($groupName, $leaderOverviewQualifications, $qualifications);
+        $this->processGroupSpecificQualifications($groupName, $uniqueQualifications, $qualifications);
         return $qualifications;
     }
 
@@ -177,6 +201,17 @@ class QualificationProcessor
     private function processEntryCourses(array $leaderOverviewQualifications): array
     {
         $result = [];
+        // J+S-Leiter*in LS/T replaces J+S Leiter*in LS/T Jugendliche and Kinder on 01.01.2027.
+        // The old ones are only shown to leaders without the new one.
+        if (
+            $this->addQualificationConditionally(
+                QualificationType::JS_LEITER,
+                $result,
+                $leaderOverviewQualifications
+            )
+        ) {
+            return $result;
+        }
         $addedJs = $this->addQualificationConditionally(
             QualificationType::JS_LEITER_JUGENDSPORT,
             $result,
@@ -264,14 +299,11 @@ class QualificationProcessor
         array $leaderOverviewQualifications,
         array &$qualifications
     ): void {
-        if (!array_key_exists($groupName, self::GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS)) {
-            return;
+        foreach (self::GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS[$groupName] ?? [] as $id) {
+            if ($this->addQualificationConditionally($id, $qualifications, $leaderOverviewQualifications)) {
+                return;
+            }
         }
-        $this->addQualificationConditionally(
-            self::GROUP_SPECIFIC_QUALIFICATION_TYPE_IDS[$groupName],
-            $qualifications,
-            $leaderOverviewQualifications
-        );
     }
 
     /**
