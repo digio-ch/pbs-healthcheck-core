@@ -1710,13 +1710,13 @@
               "links_fr": [
                 {
                   "name": "Formation dans le scoutisme",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/"
+                  "url": "https://pfadi.swiss/fr/formation/"
                 }
               ],
               "links_it": [
                 {
                   "name": "Formazione nello scoutismo",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/"
+                  "url": "https://pfadi.swiss/it/formazione/"
                 }
               ],
               "help_de": "Eine vorzeitige Planung der Kursbesuche der Leitenden (z.B. bereits ein bis zwei Jahre im Voraus) erlaubt es,  fehlende Anerkennungen und Lücken frühzeitig zu erkennen. Zudem können auch die Leitenden ihre Ferien besser planen. Welche Kurse für wen geeignet sind, erklärt das Ausbildungsmodell.",
@@ -1735,40 +1735,40 @@
               "links_de": [
                 {
                   "name": "Basiskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Einführungskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#ek-stufen-beschreibung"
+                  "name": "Vertiefung",
+                  "url": "https://pfadi.swiss/de/ausbildung/#vertiefungen-beschreibung"
                 }
               ],
               "links_fr": [
                 {
                   "name": "Cours de base",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Cours d’introduction",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#ek-stufen-beschreibung"
+                  "name": "Approfondissement",
+                  "url": "https://pfadi.swiss/fr/formation/#vertiefungen-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Base",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Corso Introduzione",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#ek-stufen-beschreibung"
+                  "name": "Approfondimento",
+                  "url": "https://pfadi.swiss/it/formazione/#vertiefungen-beschreibung"
                 }
               ],
-              "help_de": "Im Basis- oder Einführungskurs Wolfsstufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Wolfsstufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
-              "help_fr": "Dans le cours de base ou d'introduction Louveteaux, les responsables se familiarisent avec les besoins et la méthodologie de la branche Louveteaux. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
-              "help_it": "Al corso base o al corso di introduzione alla branca lupetti, le akele apprendono le esigenze e la metodologia della branca lupetti. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
+              "help_de": "Im Basiskurs oder in der Vertiefung Wolfsstufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Wolfsstufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
+              "help_fr": "Dans le cours de base ou l'approfondissement branche Louveteaux, les responsables se familiarisent avec les besoins et la méthodologie de la branche Louveteaux. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
+              "help_it": "Al corso base o all'approfondimento branca lupetti, le akele apprendono le esigenze e la metodologia della branca lupetti. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
             },
-            "question_de": "Mindestens zwei Drittel aller Leitenden der Wolfsstufe haben einen Basis- oder Einführungskurs Wolfsstufe besucht.",
-            "question_fr": "Au moins deux tiers des responsables de la branche Louveteaux ont suivi un cours de base ou un cours d'introduction Louveteaux.",
-            "question_it": "Almeno due terzi degli animatori della branca lupetti hanno frequentato un corso base o un corso di introduzione alla branca lupetti.",
+            "question_de": "Mindestens zwei Drittel aller Leitenden der Wolfsstufe haben einen Basiskurs oder eine Vertiefung Wolfsstufe besucht.",
+            "question_fr": "Au moins deux tiers des responsables de la branche Louveteaux ont suivi un cours de base ou un approfondissement branche Louveteaux.",
+            "question_it": "Almeno due terzi degli animatori della branca lupetti hanno frequentato un corso base o un approfondimento branca lupetti.",
             "answer_options": "midata-binary",
             "evaluation_function": "has_percentage_woelf"
           },
@@ -1778,40 +1778,40 @@
               "links_de": [
                 {
                   "name": "Basiskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Einführungskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#ek-stufen-beschreibung"
+                  "name": "Vertiefung",
+                  "url": "https://pfadi.swiss/de/ausbildung/#vertiefungen-beschreibung"
                 }
               ],
               "links_fr": [
                 {
                   "name": "Cours de base",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Cours d’introduction",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#ek-stufen-beschreibung"
+                  "name": "Approfondissement",
+                  "url": "https://pfadi.swiss/fr/formation/#vertiefungen-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Base",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Corso Introduzione",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#ek-stufen-beschreibung"
+                  "name": "Approfondimento",
+                  "url": "https://pfadi.swiss/it/formazione/#vertiefungen-beschreibung"
                 }
               ],
-              "help_de": "Im Basis- oder Einführungskurs Pfadistufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Pfadistufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
-              "help_fr": "Dans le cours de base ou d'introduction Eclais, les responsables se familiarisent avec les besoins et la méthodologie de la branche Eclais. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
-              "help_it": "Al corso base o al corso di introduzione alla branca esploratori, gli animatori apprendono le esigenze e la metodologia della branca esploratori. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
+              "help_de": "Im Basiskurs oder in der Vertiefung Pfadistufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Pfadistufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
+              "help_fr": "Dans le cours de base ou l'approfondissement branche Eclais, les responsables se familiarisent avec les besoins et la méthodologie de la branche Eclais. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
+              "help_it": "Al corso base o all'approfondimento branca esploratori, gli animatori apprendono le esigenze e la metodologia della branca esploratori. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
             },
-            "question_de": "Mindestens zwei Drittel aller Leitenden der Pfadistufe haben einen Basis- oder Einführungskurs Pfadistufe besucht.",
-            "question_fr": "Au moins deux tiers des responsables de la branche Eclais ont suivi un cours de base ou un cours d'introduction Eclais.",
-            "question_it": "Almeno due terzi degli animatori della branca esploratori hanno frequentato un corso base o un corso di introduzione alla branca esploratori.",
+            "question_de": "Mindestens zwei Drittel aller Leitenden der Pfadistufe haben einen Basiskurs oder eine Vertiefung Pfadistufe besucht.",
+            "question_fr": "Au moins deux tiers des responsables de la branche Eclais ont suivi un cours de base ou un approfondissement branche Eclais.",
+            "question_it": "Almeno due terzi degli animatori della branca esploratori hanno frequentato un corso base o un approfondimento branca esploratori.",
             "answer_options": "midata-binary",
             "evaluation_function": "has_percentage_pfadi"
           },
@@ -1821,40 +1821,40 @@
               "links_de": [
                 {
                   "name": "Basiskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Einführungskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#ek-stufen-beschreibung"
+                  "name": "Vertiefung",
+                  "url": "https://pfadi.swiss/de/ausbildung/#vertiefungen-beschreibung"
                 }
               ],
               "links_fr": [
                 {
                   "name": "Cours de base",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Cours d’introduction",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#ek-stufen-beschreibung"
+                  "name": "Approfondissement",
+                  "url": "https://pfadi.swiss/fr/formation/#vertiefungen-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Base",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Corso Introduzione",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#ek-stufen-beschreibung"
+                  "name": "Approfondimento",
+                  "url": "https://pfadi.swiss/it/formazione/#vertiefungen-beschreibung"
                 }
               ],
-              "help_de": "Im Basiskurs lernen die Leitenden das Grundwissen zur Planung und Durchführung von Aktivitäten. Ergänzend lernen sie im Einführungskurs Biberstufe die Bedürfnisse ihrer Teilnehmenden sowie die Methodik der Biberstufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
-              "help_fr": "Dans le cours de base, les responsables se familiarisent avec la planification et le déroulement des activités. En complément, dans le cours d'introduction à la branche Castors, ils se familiarisent avec les besoins et la méthodologie de la branche Castors. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
-              "help_it": "Al corso base gli animatori apprendono le nozioni di base per pianificare e realizzare le attività. Inoltre, durante il corso di introduzione alla branca castori imparano a conoscere le esigenze dei loro partecipanti e la metodologia della branca castori. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
+              "help_de": "Im Basiskurs oder in der Vertiefung Biberstufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Biberstufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
+              "help_fr": "Dans le cours de base ou l'approfondissement branche Castors, les responsables se familiarisent avec les besoins et la méthodologie de la branche Castors. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
+              "help_it": "Al corso base o all'approfondimento branca castori, gli animatori apprendono le esigenze e la metodologia della branca castori. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
             },
-            "question_de": "Mindestens zwei Drittel aller Leitenden der Biberstufe haben einen Basiskurs und den Einführungskurs Biberstufe besucht.",
-            "question_fr": "Au moins deux tiers des responsables de la branche Castors ont suivi un cours de base et un cours d'introduction Castors.",
-            "question_it": "Almeno due terzi degli animatori della branca castori hanno frequentato un corso base e un corso di introduzione alla branca castori.",
+            "question_de": "Mindestens zwei Drittel aller Leitenden der Biberstufe haben einen Basiskurs oder eine Vertiefung Biberstufe besucht.",
+            "question_fr": "Au moins deux tiers des responsables de la branche Castors ont suivi un cours de base ou un approfondissement branche Castors.",
+            "question_it": "Almeno due terzi degli animatori della branca castori hanno frequentato un corso base o un approfondimento branca castori.",
             "answer_options": "midata-binary",
             "evaluation_function": "has_percentage_biber"
           },
@@ -1864,40 +1864,40 @@
               "links_de": [
                 {
                   "name": "Basiskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/de/ausbildung/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Einführungskurs",
-                  "url": "https://pfadi.swiss/de/ausbildung/#ek-stufen-beschreibung"
+                  "name": "Vertiefung",
+                  "url": "https://pfadi.swiss/de/ausbildung/#vertiefungen-beschreibung"
                 }
               ],
               "links_fr": [
                 {
                   "name": "Cours de base",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Cours d’introduction",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#ek-stufen-beschreibung"
+                  "name": "Approfondissement",
+                  "url": "https://pfadi.swiss/fr/formation/#vertiefungen-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Base",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#basiskurse-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#basiskurs-beschreibung"
                 },
                 {
-                  "name": "Corso Introduzione",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#ek-stufen-beschreibung"
+                  "name": "Approfondimento",
+                  "url": "https://pfadi.swiss/it/formazione/#vertiefungen-beschreibung"
                 }
               ],
-              "help_de": "Im Basiskurs lernen die Leitenden das Grundwissen zur Planung und Durchführung von Aktivitäten. Ergänzend lernen sie im Einführungskurs Piostufe die Bedürfnisse ihrer Teilnehmenden sowie die Methodik der Piostufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
-              "help_fr": "Dans le cours de base, les responsables se familiarisent avec la planification et le déroulement des activités. En complément, dans le cours d'introduction à la branche Picos, ils se familiarisent avec les besoins et la méthodologie de la branche Picos. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.  ",
-              "help_it": "Al corso base gli animatori apprendono le nozioni di base per pianificare e realizzare le attività. Inoltre, durante il corso di introduzione alla branca pionieri imparano a conoscere le esigenze dei loro partecipanti e la metodologia della branca pionieri. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
+              "help_de": "Im Basiskurs oder in der Vertiefung Piostufe lernen die Leitenden die Bedürfnisse sowie die Methodik der Piostufe kennen. Dies ermöglicht ihnen, stufengerechte Aktivitäten zu planen und durchzuführen.",
+              "help_fr": "Dans le cours de base ou l'approfondissement branche Picos, les responsables se familiarisent avec les besoins et la méthodologie de la branche Picos. Cela leur permet de planifier et de réaliser des activités adaptées à la branche.",
+              "help_it": "Al corso base o all'approfondimento branca pionieri, gli animatori apprendono le esigenze e la metodologia della branca pionieri. Ciò consente loro di pianificare e realizzare attività in base alla propria branca."
             },
-            "question_de": "Mindestens zwei Drittel aller Leitenden der Piostufe haben einen Basiskurs und den Einführungskurs Piostufe besucht.",
-            "question_fr": "Au moins deux tiers des responsables de la branche Picos ont suivi un cours de base et un cours d'introduction Picos.",
-            "question_it": "Almeno due terzi degli animatori della branca pionieri hanno frequentato un corso base e un corso di introduzione alla branca pionieri.",
+            "question_de": "Mindestens zwei Drittel aller Leitenden der Piostufe haben einen Basiskurs oder eine Vertiefung Piostufe besucht.",
+            "question_fr": "Au moins deux tiers des responsables de la branche Picos ont suivi un cours de base ou un approfondissement branche Picos.",
+            "question_it": "Almeno due terzi degli animatori della branca pionieri hanno frequentato un corso base o un approfondimento branca pionieri.",
             "answer_options": "midata-binary",
             "evaluation_function": "has_percentage_pio"
           },
@@ -1913,13 +1913,13 @@
               "links_fr": [
                 {
                   "name": "Cours de Responsable d’Unité",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#aufbaukurse-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#aufbaukurse-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Campo",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#aufbaukurse-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#aufbaukurse-beschreibung"
                 }
               ],
               "help_de": "Im Aufbaukurs lernen die Leitenden, ihre Stufe zu organisieren und den allwöchentlichen Stufenbetrieb zu meistern. Mindestens die Stufenleitenden sollten diesen absolviert haben.",
@@ -1948,21 +1948,21 @@
               "links_fr": [
                 {
                   "name": "Cours Panorama",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#panoramakurs-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#panoramakurs-beschreibung"
                 },
                 {
                   "name": "Cours RG",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/#al-kurs-beschreibung"
+                  "url": "https://pfadi.swiss/fr/formation/#al-kurs-beschreibung"
                 }
               ],
               "links_it": [
                 {
                   "name": "Corso Panorama",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#panoramakurs-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#panoramakurs-beschreibung"
                 },
                 {
                   "name": "Corso CSZ",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/#al-kurs-beschreibung"
+                  "url": "https://pfadi.swiss/it/formazione/#al-kurs-beschreibung"
                 }
               ],
               "help_de": "Im Panoramakurs erhalten Leitenden die Möglichkeit, sich mit sich selbst und ihrer Aufgabe in der Pfadi auseinanderzusetzen. Abteilungsleitende lernen im AL-Kurs ergänzend dazu alles Notwendige, um ihre Abteilung zu organisieren und den Abteilungsbetrieb zu meistern. Zusätzlich bietet der Kurs eine wertvolle Gelegenheit, sich auf kantonaler Ebene mit anderen Abteilungsleitenden auszutauschen.",
@@ -1987,13 +1987,13 @@
               "links_fr": [
                 {
                   "name": "Formation dans le scoutisme",
-                  "url": "https://pfadi.swiss/fr/formation-encadrement/formation/"
+                  "url": "https://pfadi.swiss/fr/formation/"
                 }
               ],
               "links_it": [
                 {
                   "name": "Formazione nello scoutismo",
-                  "url": "https://pfadi.swiss/it/formazione-accompagnamento/formazione/"
+                  "url": "https://pfadi.swiss/it/formazione/"
                 }
               ],
               "help_de": "Leitende sind motivierter für einen Kursbesuch, wenn ihnen klar ist, welche Erlebnisse sie erwarten und wie sie das Gelernte im Pfadialltag einsetzen können. Idealerweise wird dies mit ihnen schon bei der Planung der Kursbesuche besprochen.",

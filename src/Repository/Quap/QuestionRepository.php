@@ -59,7 +59,8 @@ class QuestionRepository extends ServiceEntityRepository
                     q.aspect_id = ?
                     AND((q.deleted_at IS NULL
                         OR q.deleted_at >= ?)
-                    AND q.created_at::date <= ?);",
+                    AND q.created_at::date <= ?)
+                ORDER BY q.local_id;",
             $rsm
         );
         $query->setParameter(1, $aspectId);
