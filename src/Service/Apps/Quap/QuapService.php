@@ -68,13 +68,19 @@ readonly class QuapService extends AccessService
                 foreach ($question->getHelp() as $help) {
                     switch ($locale) {
                         case (str_contains($locale, "it")):
-                            $help->setLinksIt(new ArrayCollection($this->linkRepository->findBy(['helpIt' => $help])));
+                            $help->setLinksIt(new ArrayCollection(
+                                $this->linkRepository->findBy(['helpIt' => $help], ['id' => 'ASC'])
+                            ));
                             break;
                         case (str_contains($locale, "fr")):
-                            $help->setLinksFr(new ArrayCollection($this->linkRepository->findBy(['helpFr' => $help])));
+                            $help->setLinksFr(new ArrayCollection(
+                                $this->linkRepository->findBy(['helpFr' => $help], ['id' => 'ASC'])
+                            ));
                             break;
                         default:
-                            $help->setLinksDe(new ArrayCollection($this->linkRepository->findBy(['helpDe' => $help])));
+                            $help->setLinksDe(new ArrayCollection(
+                                $this->linkRepository->findBy(['helpDe' => $help], ['id' => 'ASC'])
+                            ));
                             break;
                     }
                 }
