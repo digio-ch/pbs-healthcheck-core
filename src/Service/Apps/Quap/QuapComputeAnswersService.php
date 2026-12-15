@@ -10,6 +10,7 @@ use App\Entity\Midata\QualificationType;
 use App\Entity\Midata\Role;
 use App\Entity\Quap\Question;
 use App\Repository\Midata\GroupRepository;
+use App\Repository\Midata\PersonQualificationRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,13 +19,17 @@ class QuapComputeAnswersService
 {
     private GroupRepository $groupRepository;
 
+    private PersonQualificationRepository $personQualificationRepository;
+
     private EntityManagerInterface $em;
 
     public function __construct(
         GroupRepository $groupRepository,
+        PersonQualificationRepository $personQualificationRepository,
         EntityManagerInterface $em
     ) {
         $this->groupRepository = $groupRepository;
+        $this->personQualificationRepository = $personQualificationRepository;
         $this->em = $em;
     }
 
@@ -134,167 +139,142 @@ class QuapComputeAnswersService
 
     private function hasPercentageWoelf(Group $group): int
     {
-        return $this->hasPercentage(
-            $this->getGroupIds($group),
-            ROLE::LEADER_ROLES_WOELFE,
-            [
-                QualificationType::JS_LEITER_KINDERSPORT,
-            ]
+        return $this->hasPercentageOfEducatedLeaders(
+            $group,
+            Role::LEADER_ROLES_WOELFE,
+            $this->isEducatedWolfLeader(...)
         );
     }
 
     private function hasPercentagePfadi(Group $group): int
     {
-        return $this->hasPercentage(
-            $this->getGroupIds($group),
-            ROLE::LEADER_ROLES_PFADI,
-            [
-                QualificationType::JS_LEITER_JUGENDSPORT,
-            ]
+        return $this->hasPercentageOfEducatedLeaders(
+            $group,
+            Role::LEADER_ROLES_PFADI,
+            $this->isEducatedPfadiLeader(...)
         );
     }
 
     private function hasPercentageBiber(Group $group): int
     {
-        return $this->hasPercentageComplex(
-            $this->getGroupIds($group),
-            ROLE::LEADER_ROLES_BIBER,
-            [
-                QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER,
-            ],
-            [
-                QualificationType::JS_LEITER_KINDERSPORT,
-                QualificationType::JS_LEITER_JUGENDSPORT,
-            ]
+        return $this->hasPercentageOfEducatedLeaders(
+            $group,
+            Role::LEADER_ROLES_BIBER,
+            $this->isEducatedBiberLeader(...)
         );
     }
 
     private function hasPercentagePio(Group $group): int
     {
-        return $this->hasPercentageComplex(
-            $this->getGroupIds($group),
-            ROLE::LEADER_ROLES_PIO,
-            [
-                QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO,
-            ],
-            [
-                QualificationType::JS_LEITER_KINDERSPORT,
-                QualificationType::JS_LEITER_JUGENDSPORT,
-            ]
+        return $this->hasPercentageOfEducatedLeaders(
+            $group,
+            Role::LEADER_ROLES_PIO,
+            $this->isEducatedPioLeader(...)
         );
     }
 
     /**
-     * @param string[] $leaderRoles
-     * @param int[] $qualificationIds
+     * Basiskurs, Einführungskurs Wolfsstufe or Vertiefung Wolfsstufe
+     *
+     * @param int[] $ids qualification type IDs of the leader
      */
-    private function hasPercentage(array $groupIds, array $leaderRoles, array $qualificationIds): int
+    private function isEducatedWolfLeader(array $ids): bool
     {
-        $result = $this->em->getConnection()->executeQuery(
-            "
-            SELECT (CASE
-                    WHEN count_member >= 1 THEN ((100::float / count_member * count_recognition) >= 66)
-                    ELSE FALSE
-                END) AS result FROM (
-                SELECT count(DISTINCT midata_person_role.person_id) AS count_member FROM midata_person_role
-                    JOIN midata_role ON midata_person_role.role_id = midata_role.id
-                    WHERE midata_person_role.group_id IN (?)
-                    AND midata_role.role_type IN (?)
-                    AND midata_person_role.deleted_at IS NULL
-                ) AS count_member, (
-                SELECT count(DISTINCT midata_person_role.person_id) AS count_recognition FROM midata_person_role
-                    JOIN midata_role ON midata_person_role.role_id = midata_role.id
-                    JOIN midata_person_qualification ON midata_person_role.person_id = midata_person_qualification.person_id
-                    WHERE midata_person_role.group_id IN (?)
-                    AND midata_role.role_type IN (?)
-                    AND midata_person_role.deleted_at IS NULL
-                    AND midata_person_qualification.qualification_type_id IN (?)
-                ) AS count_recognition;
-            ",
-            [
-                $groupIds,
-                $leaderRoles,
-                $groupIds,
-                $leaderRoles,
-                $qualificationIds
-            ],
-            [
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::STRING,
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::STRING,
-                ArrayParameterType::INTEGER
-            ]
-        )->fetchOne();
+        // until 2026, the Basiskurs Wolfsstufe and the Einführungskurs Wolfsstufe both grant KS
+        $hasOldBasiskursOrEinfuehrungskurs = self::hasAny($ids, QualificationType::JS_LEITER_KINDERSPORT);
+        // from 2027, the Basiskurs grants S
+        $hasNewBasiskurs = self::hasAny($ids, QualificationType::JS_LEITER);
+        $hasVertiefung = self::hasAny($ids, QualificationType::ABSOLVENT_VERTIEFUNG_WOLF);
 
-        return $result ? Question::ANSWER_FULLY_APPLIES : Question::ANSWER_DONT_APPLIES;
+        return $hasOldBasiskursOrEinfuehrungskurs || $hasNewBasiskurs || $hasVertiefung;
     }
 
     /**
-     * @param string[] $leaderRoles
-     * @param int[] $mainQualificationIds
-     * @param int[] $additionalQualificationIds
+     * Basiskurs, Einführungskurs Pfadistufe or Vertiefung Pfadistufe
+     *
+     * @param int[] $ids qualification type IDs of the leader
      */
-    private function hasPercentageComplex(
-        array $groupIds,
-        array $leaderRoles,
-        array $mainQualificationIds,
-        array $additionalQualificationIds
-    ): int {
-        $result = $this->em->getConnection()->executeQuery(
-            "
-            SELECT (CASE
-                    WHEN count_member >= 1 THEN ((100::float / count_member * count_recognition) >= 66)
-                    ELSE FALSE
-                END) AS result FROM (
-                SELECT count(DISTINCT midata_person_role.person_id) AS count_member FROM midata_person_role
-                    JOIN midata_role ON midata_person_role.role_id = midata_role.id
-                    WHERE midata_person_role.group_id IN (?)
-                    AND midata_role.role_type IN (?)
-                    AND midata_person_role.deleted_at IS NULL
-                ) AS count_member, (
-                SELECT count(id_1.id) AS count_recognition FROM (
-                    SELECT DISTINCT midata_person_role.person_id AS id FROM midata_person_role
-                        JOIN midata_role ON midata_person_role.role_id = midata_role.id
-                        JOIN midata_person_qualification ON midata_person_role.person_id = midata_person_qualification.person_id
-                        WHERE midata_person_role.group_id IN (?)
-                        AND midata_role.role_type IN (?)
-                        AND midata_person_role.deleted_at IS NULL
-                        AND midata_person_qualification.qualification_type_id IN (?)) AS id_1
-                    JOIN (
-                        SELECT DISTINCT midata_person_role.person_id AS id FROM midata_person_role
-                            JOIN midata_role ON midata_person_role.role_id = midata_role.id
-                            JOIN midata_person_qualification ON midata_person_role.person_id = midata_person_qualification.person_id
-                            WHERE midata_person_role.group_id IN (?)
-                            AND midata_role.role_type IN (?)
-                            AND midata_person_role.deleted_at IS NULL
-                            AND midata_person_qualification.qualification_type_id IN (?)) AS id_2
-                    ON id_1.id = id_2.id
-                ) AS count_recognition;
-            ",
-            [
-                $groupIds,
-                $leaderRoles,
-                $groupIds,
-                $leaderRoles,
-                $mainQualificationIds,
-                $groupIds,
-                $leaderRoles,
-                $additionalQualificationIds
-            ],
-            [
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::STRING,
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::STRING,
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::INTEGER,
-                ArrayParameterType::STRING,
-                ArrayParameterType::INTEGER
-            ]
-        )->fetchOne();
+    private function isEducatedPfadiLeader(array $ids): bool
+    {
+        // until 2026, the Basiskurs Pfadistufe and the Einführungskurs Pfadistufe both grant JS
+        $hasOldBasiskursOrEinfuehrungskurs = self::hasAny($ids, QualificationType::JS_LEITER_JUGENDSPORT);
+        // from 2027, the Basiskurs grants S
+        $hasNewBasiskurs = self::hasAny($ids, QualificationType::JS_LEITER);
+        $hasVertiefung = self::hasAny($ids, QualificationType::ABSOLVENT_VERTIEFUNG_PFADI);
 
-        return $result ? Question::ANSWER_FULLY_APPLIES : Question::ANSWER_DONT_APPLIES;
+        return $hasOldBasiskursOrEinfuehrungskurs || $hasNewBasiskurs || $hasVertiefung;
+    }
+
+    /**
+     * Basiskurs and Einführungskurs Biberstufe (until 2026), Basiskurs or Vertiefung Biberstufe (from 2027)
+     *
+     * @param int[] $ids qualification type IDs of the leader
+     */
+    private function isEducatedBiberLeader(array $ids): bool
+    {
+        // until 2026, the Basiskurs grants KS or JS
+        $hasOldBasiskurs = self::hasAny(
+            $ids,
+            QualificationType::JS_LEITER_KINDERSPORT,
+            QualificationType::JS_LEITER_JUGENDSPORT
+        );
+        $hasEinfuehrungskurs = self::hasAny($ids, QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_BIBER);
+        // from 2027, the Basiskurs grants S
+        $hasNewBasiskurs = self::hasAny($ids, QualificationType::JS_LEITER);
+        $hasVertiefung = self::hasAny($ids, QualificationType::ABSOLVENT_VERTIEFUNG_BIBER);
+
+        return ($hasOldBasiskurs && $hasEinfuehrungskurs) || $hasNewBasiskurs || $hasVertiefung;
+    }
+
+    /**
+     * Basiskurs and Einführungskurs Piostufe (until 2026), Basiskurs or Vertiefung Piostufe (from 2027)
+     *
+     * @param int[] $ids qualification type IDs of the leader
+     */
+    private function isEducatedPioLeader(array $ids): bool
+    {
+        // until 2026, the Basiskurs grants KS or JS
+        $hasOldBasiskurs = self::hasAny(
+            $ids,
+            QualificationType::JS_LEITER_KINDERSPORT,
+            QualificationType::JS_LEITER_JUGENDSPORT
+        );
+        $hasEinfuehrungskurs = self::hasAny($ids, QualificationType::ABSOLVENT_EINFUEHRUNGSKURS_PIO);
+        // from 2027, the Basiskurs grants S
+        $hasNewBasiskurs = self::hasAny($ids, QualificationType::JS_LEITER);
+        $hasVertiefung = self::hasAny($ids, QualificationType::ABSOLVENT_VERTIEFUNG_PIO);
+
+        return ($hasOldBasiskurs && $hasEinfuehrungskurs) || $hasNewBasiskurs || $hasVertiefung;
+    }
+
+    /**
+     * Fully applies if at least two thirds (66 %) of the current leaders are educated.
+     *
+     * @param string[] $leaderRoles
+     * @param callable(int[]): bool $isEducated decides by the qualification type IDs of a leader
+     */
+    private function hasPercentageOfEducatedLeaders(Group $group, array $leaderRoles, callable $isEducated): int
+    {
+        $leaders = $this->personQualificationRepository->findQualificationTypeIdsOfLeaders(
+            $this->getGroupIds($group),
+            $leaderRoles
+        );
+        if ($leaders === []) {
+            return Question::ANSWER_DONT_APPLIES;
+        }
+        $educatedLeaders = count(array_filter($leaders, $isEducated));
+
+        return 100 / count($leaders) * $educatedLeaders >= 66
+            ? Question::ANSWER_FULLY_APPLIES
+            : Question::ANSWER_DONT_APPLIES;
+    }
+
+    /**
+     * @param int[] $qualificationTypeIds
+     */
+    private static function hasAny(array $qualificationTypeIds, int ...$anyOf): bool
+    {
+        return array_intersect($qualificationTypeIds, $anyOf) !== [];
     }
 
     private function groupLeadersEducated(Group $group): int

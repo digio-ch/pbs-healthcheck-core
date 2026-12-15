@@ -11,16 +11,41 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\HasLifecycleCallbacks]
 class QualificationType
 {
+    /*
+     * IDs of the MiData qualification kinds.
+     * Define every qualification ID used in the code here and only reference it through these constants.
+     */
     public const ABSOLVENT_AL = 1;
     public const ABSOLVENT_EINFUEHRUNGSKURS_BIBER = 2;
     public const ABSOLVENT_EINFUEHRUNGSKURS_PIO = 3;
     public const ABSOLVENT_EINFUEHRUNGSKURS_PTA = 4;
     public const ABSOLVENT_EINFUEHRUNGSKURS_ROVER = 5;
+    public const ABSOLVENT_FUTURAKURS = 7;
+    public const ABSOLVENT_GILWELLKURS = 8;
+    public const ABSOLVENT_LEITPFADIKURS = 9;
     public const ABSOLVENT_PANORAMAKURS = 10;
+    public const ABSOLVENT_PIOKURS = 11;
+    public const ABSOLVENT_UEBERPRUEFUNG_MINDESTKENNTNISSE = 14;
     public const JS_COACH = 15;
     public const JS_LAGERLEITER = 22;
+    /**
+     * Replaced by {@see JS_LEITER} on 01.01.2027. Kept so that expired qualifications can still be shown.
+     */
     public const JS_LEITER_JUGENDSPORT = 23;
+    /**
+     * Replaced by {@see JS_LEITER} on 01.01.2027. Kept so that expired qualifications can still be shown.
+     */
     public const JS_LEITER_KINDERSPORT = 24;
+    public const JS_LEITER_BERG = 25;
+    public const JS_LEITER_WASSER = 26;
+    public const JS_LEITER_WINTER = 27;
+    public const ABSOLVENT_VERTIEFUNG_BIBER = 46;
+    public const ABSOLVENT_VERTIEFUNG_WOLF = 47;
+    public const ABSOLVENT_VERTIEFUNG_PFADI = 48;
+    public const ABSOLVENT_VERTIEFUNG_PIO = 49;
+    public const ABSOLVENT_VERTIEFUNG_PTA = 50;
+    public const ABSOLVENT_VERTIEFUNG_ROVER = 51;
+    public const JS_LEITER = 53;
 
     #[ORM\Id]
     #[ORM\GeneratedValue(strategy: 'SEQUENCE')]
@@ -40,23 +65,30 @@ class QualificationType
     private ?string $frLabel = null;
 
     public static $qualificationTypesShortcuts = [
-        1 => 'AL',
-        2 => 'EkB',
-        3 => 'EkP',
-        4 => 'EkPTA',
-        5 => 'EkR',
-        7 => 'F',
-        8 => 'Gi',
-        9 => 'L',
-        10 => 'Pa',
-        11 => 'P',
-        14 => 'MiK',
-        22 => 'A',
-        23 => 'JS',
-        24 => 'KS',
-        25 => 'Be',
-        26 => 'Wa',
-        27 => 'Wi',
+        self::ABSOLVENT_AL => 'AL',
+        self::ABSOLVENT_EINFUEHRUNGSKURS_BIBER => 'EkB',
+        self::ABSOLVENT_EINFUEHRUNGSKURS_PIO => 'EkP',
+        self::ABSOLVENT_EINFUEHRUNGSKURS_PTA => 'EkPTA',
+        self::ABSOLVENT_EINFUEHRUNGSKURS_ROVER => 'EkR',
+        self::ABSOLVENT_FUTURAKURS => 'F',
+        self::ABSOLVENT_GILWELLKURS => 'Gi',
+        self::ABSOLVENT_LEITPFADIKURS => 'L',
+        self::ABSOLVENT_PANORAMAKURS => 'Pa',
+        self::ABSOLVENT_PIOKURS => 'P',
+        self::ABSOLVENT_UEBERPRUEFUNG_MINDESTKENNTNISSE => 'MiK',
+        self::JS_LAGERLEITER => 'A',
+        self::JS_LEITER_JUGENDSPORT => 'JS',
+        self::JS_LEITER_KINDERSPORT => 'KS',
+        self::JS_LEITER_BERG => 'Be',
+        self::JS_LEITER_WASSER => 'Wa',
+        self::JS_LEITER_WINTER => 'Wi',
+        self::ABSOLVENT_VERTIEFUNG_BIBER => 'VB',
+        self::ABSOLVENT_VERTIEFUNG_WOLF => 'VW',
+        self::ABSOLVENT_VERTIEFUNG_PFADI => 'VPf',
+        self::ABSOLVENT_VERTIEFUNG_PIO => 'VPi',
+        self::ABSOLVENT_VERTIEFUNG_PTA => 'VPT',
+        self::ABSOLVENT_VERTIEFUNG_ROVER => 'VR',
+        self::JS_LEITER => 'S',
     ];
 
     public function setId(int $id): void

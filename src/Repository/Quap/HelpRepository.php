@@ -42,7 +42,8 @@ class HelpRepository extends ServiceEntityRepository
                     q.question_id = ?
                     AND((q.deleted_at IS NULL
                         OR q.deleted_at >= ?)
-                    AND q.created_at::date <= ?);",
+                    AND q.created_at::date <= ?)
+                ORDER BY q.severity;",
             $rsm
         );
         $query->setParameter(1, $questionId);
